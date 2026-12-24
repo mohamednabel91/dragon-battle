@@ -83,9 +83,23 @@ def start_game():
     print("🎉" * 15)
 
 
+def play_again():
+    while True:
+        choice = input("\nPlay again? (y/n): ").strip().lower()
+        if choice in ("y", "yes"):
+            return True
+        if choice in ("n", "no"):
+            return False
+        print("❌ Invalid choice, try again.")
+
+
 def main():
     try:
-        start_game()
+        while True:
+            start_game()
+            if not play_again():
+                print("\nThanks for playing!")
+                return
     except (KeyboardInterrupt, EOFError):
         print("\n\n👋 Game closed. See you next time!")
 

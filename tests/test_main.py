@@ -67,3 +67,63 @@ def test_quitting_mid_game_exits_cleanly(monkeypatch, capsys, error):
     monkeypatch.setattr("builtins.input", quit_game)
     main.main()
     assert "Game closed" in capsys.readouterr().out
+
+
+@pytest.fixture
+def games(monkeypatch):
+    """Replace the real game with a counter, to test only what follows it."""
+    played = []
+    monkeypatch.setattr(main, "start_game", lambda: played.append("game"))
+    return played
+
+
+@pytest.mark.parametrize("answer", ["n", "N", "no", " No "])
+def test_answering_no_ends_the_program(monkeypatch, capsys, games, answer):
+    feed(monkeypatch, answer)
+    main.main()
+    assert len(games) == 1
+    assert "Thanks for playing!" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("answer", ["y", "Y", "yes", "YES"])
+def test_answering_yes_starts_another_game(monkeypatch, capsys, games, answer):
+    feed(monkeypatch, answer, "n")
+    main.main()
+    assert len(games) == 2
+    assert capsys.readouterr().out.count("Thanks for playing!") == 1
+
+
+def test_invalid_play_again_answer_asks_again(monkeypatch, capsys, games):
+    feed(monkeypatch, "maybe", "", "n")
+    main.main()
+    assert len(games) == 1
+    assert capsys.readouterr().out.count("Invalid choice") == 2
+
+
+def test_ctrl_c_at_play_again_exits_cleanly(monkeypatch, capsys, games):
+    def press_ctrl_c(_):
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr("builtins.input", press_ctrl_c)
+    main.main()
+    out = capsys.readouterr().out
+    assert len(games) == 1
+    assert "Game closed" in out
+    assert "Thanks for playing!" not in out
+
+
+@pytest.mark.parametrize("won", [True, False])
+def test_new_game_starts_from_hero_selection(monkeypatch, capsys, won):
+    heroes = []
+
+    def fight(hero, boss):
+        heroes.append(hero.name)
+        return won
+
+    monkeypatch.setattr(main, "start_battle", fight)
+    upgrades = ["1", "1"] if won else []
+    feed(monkeypatch, "1", *upgrades, "y", "3", *upgrades, "n")
+    main.main()
+    battles = 3 if won else 1
+    assert heroes == ["Shadow"] * battles + ["Guardian"] * battles
+    assert "Thanks for playing!" in capsys.readouterr().out
