@@ -6,8 +6,8 @@ A turn-based boss-fight game for the terminal, written in Python with no
 runtime dependencies. Pick a hero, beat three bosses in a row, and choose an
 upgrade between stages.
 
-**Version 1.0.0** is the first release, with three heroes, three bosses, and
-upgrades between stages.
+**Version 1.0.1** lets you play again after a win or a loss without restarting
+the program.
 
 ---
 
@@ -25,6 +25,9 @@ attacks, spends one turn charging (no damage), then lands a heavy attack for
 triple damage. Attack while it charges, and defend against the heavy attack.
 
 HP and potions are fully restored before every stage.
+
+After a win or a loss, answer `y` to start a new game from hero selection, or
+`n` to quit.
 
 ### Heroes
 
@@ -208,6 +211,12 @@ Available VS Code debug configurations:
 ---
 
 ## Version History
+
+### v1.0.1
+
+- Fixed the game closing right after a win or a loss. It now asks whether to
+  play again, and a new game starts from hero selection.
+- Added tests for the play again question.
 
 ### v1.0.0
 
