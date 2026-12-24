@@ -1,8 +1,15 @@
 # Dragon Battle
 
+[![tests](https://github.com/mohamednabel91/dragon-battle/actions/workflows/tests.yml/badge.svg)](https://github.com/mohamednabel91/dragon-battle/actions/workflows/tests.yml)
+
 A turn-based boss-fight game for the terminal, written in Python with no
 runtime dependencies. Pick a hero, beat three bosses in a row, and choose an
 upgrade between stages.
+
+**Version 1.0.0** is the first release, with three heroes, three bosses, and
+upgrades between stages.
+
+---
 
 ## How to Play
 
@@ -42,10 +49,44 @@ Choose one after stages 1 and 2: +30 max HP, +4 attack, or +2 potions.
 All of these numbers live in `src/data.py`, so the balance can be changed
 without touching the game code.
 
+---
+
+## Sample Turn
+
+Two turns from a real game against the Goblin. Shadow attacks while the boss
+charges, then defends and takes half of the heavy attack:
+
+```text
+=============================================
+🧙 Shadow: 106/120 HP | 🧪 Potions: 2/3 | 💥 Strike: ✅ Ready
+🐉 Goblin: 106 HP
+👉 Boss's next move: ⚠️  Charging (no damage this turn)
+=============================================
+Choose action (1 = Attack, 2 = Heal, 3 = Power Strike, 4 = Defend): 1
+⚔️  🎯 CRITICAL! Shadow attacks Goblin for 40 damage! (Goblin HP: 66)
+
+⚠️  Goblin is charging! The HEAVY ATTACK lands right after your next move! 🔥
+
+=============================================
+🧙 Shadow: 106/120 HP | 🧪 Potions: 2/3 | 💥 Strike: ✅ Ready
+🐉 Goblin: 66 HP
+👉 Boss's next move: 🔥 HEAVY ATTACK (x3 damage) - Defend now!
+=============================================
+Choose action (1 = Attack, 2 = Heal, 3 = Power Strike, 4 = Defend): 4
+🛡️  Shadow is defending! The next hit deals half damage.
+
+🔥 Goblin unleashes a HEAVY ATTACK on Shadow for 30 damage! (Shadow HP: 76)
+```
+
+---
+
 ## Project Structure
 
 ```text
 dragon-battle/
+├── .github/
+│   └── workflows/
+│       └── tests.yml
 ├── .vscode/
 │   ├── settings.json
 │   ├── launch.json
@@ -63,14 +104,16 @@ dragon-battle/
 │   ├── test_battle.py
 │   ├── test_characters.py
 │   └── test_main.py
-├── .env.example
 ├── .gitignore
+├── LICENSE
 ├── pyproject.toml
 ├── setup_env.ps1
 ├── requirements.txt
 ├── requirements-dev.txt
 └── README.md
 ```
+
+---
 
 ## Getting Started
 
@@ -86,11 +129,15 @@ Then activate the environment:
 .\.venv\Scripts\Activate.ps1
 ```
 
+---
+
 ## Run the Game
 
 ```powershell
 python -m src.main
 ```
+
+---
 
 ## Code Quality
 
@@ -99,17 +146,27 @@ ruff check .
 ruff format .
 ```
 
+---
+
 ## Testing
 
 ```powershell
 python -m pytest -v
 ```
 
+GitHub Actions runs Ruff and the tests on every push to `main` and on every
+pull request, on Windows and Linux, with Python 3.12 and the latest stable
+release.
+
+---
+
 ## Code Coverage
 
 ```powershell
 python -m pytest --cov=src --cov-report=term-missing
 ```
+
+---
 
 ## VS Code Tasks
 
@@ -130,11 +187,15 @@ need to be activated first.
 `extensions.json` makes VS Code suggest the recommended extensions when the
 project is opened on a new machine.
 
+---
+
 ## Scratch Folder
 
 Use `scratch/` for quick experiments and throwaway files. Git ignores
 everything in it except its README, so nothing there can be committed or
 pushed by mistake. Ruff and pytest skip it too.
+
+---
 
 ## Debugging
 
@@ -143,6 +204,25 @@ Available VS Code debug configurations:
 - Python: Current File
 - Python: Main Module
 - Python: Debug Tests
+
+---
+
+## Version History
+
+### v1.0.0
+
+- Three heroes with different HP, attack, and potions.
+- Three boss stages with an upgrade to choose after each of the first two.
+- Four actions per turn: attack, heal, Power Strike, and defend.
+- Bosses show their next move and charge before a heavy attack.
+- Pressing `Ctrl+C` during a game closes it with a short message.
+- Automated tests and Ruff checks run on GitHub Actions.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
